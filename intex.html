@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البياتي - إدارة المخزون</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #5C4033; /* بني غامق جداً */
+            color: #D2B48C; /* بني فاتح جداً */
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #654321; /* بني متوسط غامق */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .site-name {
+            font-size: 2.8rem;
+            color: #F5E6C8;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .site-subtitle {
+            font-size: 1.2rem;
+            color: #D2B48C;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #654321; /* بني متوسط غامق */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            color: #F5E6C8;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8B7355;
+            font-size: 1.5rem;
+        }
+        
+        .add-product {
+            background-color: #8B7355; /* بني متوسط */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        input {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            margin-bottom: 10px;
+            background-color: #F5E6C8;
+            color: #5C4033;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            outline: 2px solid #D2B48C;
+        }
+        
+        button {
+            background-color: #5C4033; /* بني غامق جداً */
+            color: #F5E6C8; /* بني فاتح جداً */
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background-color: #654321;
+            transform: translateY(-2px);
+        }
+        
+        .product {
+            background-color: #8B7355;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 5px solid #5C4033;
+        }
+        
+        .product-info {
+            flex-grow: 1;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: #F5E6C8;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .quantity-input {
+            width: 100px;
+            padding: 8px;
+            text-align: center;
+            background-color: #F5E6C8;
+            color: #5C4033;
+            border: none;
+            border-radius: 5px;
+            margin: 0 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #4A3323;
+            color: #F5E6C8;
+            border-radius: 50%;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #5C4033;
+        }
+        
+        .save-btn {
+            background-color: #4A3323;
+            color: #F5E6C8;
+            margin-right: 10px;
+        }
+        
+        .delete-btn {
+            background-color: #4A3323;
+            color: #F5E6C8;
+            margin-right: 10px;
+        }
+        
+        .save-message {
+            background-color: #4A3323;
+            color: #8FBC8F;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+        
+        .save-message.show {
+            display: block;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #8B7355;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #F5E6C8;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #D2B48C;
+        }
+        
+        .quick-controls {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .product {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .quantity-controls {
+                margin-top: 10px;
+                justify-content: center;
+            }
+            
+            .quick-controls {
+                margin-left: 0;
+                margin-top: 10px;
+                justify-content: center;
+            }
+            
+            .save-btn, .delete-btn {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="site-name">البياتي</div>
+        <div class="site-subtitle">إدارة المخزون</div>
+    </div>
+    
+    <div class="container">
+        <h2 class="section-title">إدارة مخزون المنتجات</h2>
+        
+        <!-- قسم إضافة منتج جديد -->
+        <div class="add-product">
+            <input type="text" id="productName" placeholder="اكتب اسم المنتج هنا...">
+            <button onclick="addProduct()">إضافة منتج جديد</button>
+        </div>
+        
+        <!-- رسالة الحفظ -->
+        <div id="saveMessage" class="save-message">تم حفظ البيانات بنجاح!</div>
+        
+        <!-- قائمة المنتجات -->
+        <div id="productsList">
+            <!-- المنتجات ستظهر هنا -->
+        </div>
+        
+        <!-- إحصائيات -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalProducts">0</div>
+                <div class="stat-label">عدد المنتجات</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalQuantity">0</div>
+                <div class="stat-label">إجمالي الكمية</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== إدارة المخزون ==========
+        
+        // تحميل المنتجات من localStorage أو استخدام قائمة افتراضية
+        let products = JSON.parse(localStorage.getItem('inventoryProducts')) || [
+            { id: 1, name: "قميص رجالي", quantity: 15 },
+            { id: 2, name: "بنطلون جينز", quantity: 8 },
+            { id: 3, name: "حذاء رياضي", quantity: 12 }
+        ];
+        
+        // عرض المنتجات
+        function displayProducts() {
+            const productsList = document.getElementById('productsList');
+            productsList.innerHTML = '';
+            
+            if (products.length === 0) {
+                productsList.innerHTML = '<div class="product" style="text-align: center; justify-content: center;">لا توجد منتجات. أضف منتج جديد.</div>';
+                updateStats();
+                return;
+            }
+            
+            products.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product';
+                productElement.innerHTML = `
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="delete-btn" onclick="deleteProduct(${product.id})">حذف</button>
+                        <button class="save-btn" onclick="saveProductQuantity(${product.id})">حفظ</button>
+                        <div class="quick-controls">
+                            <button class="quantity-btn" onclick="decreaseQuantity(${product.id})">-</button>
+                            <input type="number" 
+                                   class="quantity-input" 
+                                   id="quantity-${product.id}" 
+                                   value="${product.quantity}" 
+                                   min="0"
+                                   onchange="updateQuantityFromInput(${product.id})">
+                            <button class="quantity-btn" onclick="increaseQuantity(${product.id})">+</button>
+                        </div>
+                        <div style="margin-right: 10px; color: #F5E6C8;">الكمية:</div>
+                    </div>
+                `;
+                productsList.appendChild(productElement);
+            });
+            
+            updateStats();
+            saveToLocalStorage();
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            const totalProducts = document.getElementById('totalProducts');
+            const totalQuantity = document.getElementById('totalQuantity');
+            
+            totalProducts.textContent = products.length;
+            
+            const total = products.reduce((sum, product) => sum + product.quantity, 0);
+            totalQuantity.textContent = total;
+        }
+        
+        // إضافة منتج جديد
+        function addProduct() {
+            const productNameInput = document.getElementById('productName');
+            const productName = productNameInput.value.trim();
+            
+            if (productName === '') {
+                alert('الرجاء إدخال اسم المنتج');
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(), // استخدام الطابع الزمني كمعرف فريد
+                name: productName,
+                quantity: 0
+            };
+            
+            products.push(newProduct);
+            displayProducts();
+            productNameInput.value = '';
+            
+            // عرض رسالة الحفظ
+            showSaveMessage();
+        }
+        
+        // زيادة الكمية
+        function increaseQuantity(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.quantity++;
+                const quantityInput = document.getElementById(`quantity-${productId}`);
+                quantityInput.value = product.quantity;
+                saveToLocalStorage();
+                updateStats();
+            }
+        }
+        
+        // تقليل الكمية
+        function decreaseQuantity(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product && product.quantity > 0) {
+                product.quantity--;
+                const quantityInput = document.getElementById(`quantity-${productId}`);
+                quantityInput.value = product.quantity;
+                saveToLocalStorage();
+                updateStats();
+            }
+        }
+        
+        // تحديث الكمية من حقل الإدخال
+        function updateQuantityFromInput(productId) {
+            const quantityInput = document.getElementById(`quantity-${productId}`);
+            const newQuantity = parseInt(quantityInput.value);
+            
+            if (isNaN(newQuantity) || newQuantity < 0) {
+                alert('الرجاء إدخال رقم صالح للكمية');
+                quantityInput.value = 0;
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.quantity = newQuantity;
+                saveToLocalStorage();
+                updateStats();
+            }
+        }
+        
+        // حفظ كمية منتج محدد
+        function saveProductQuantity(productId) {
+            const quantityInput = document.getElementById(`quantity-${productId}`);
+            const newQuantity = parseInt(quantityInput.value);
+            
+            if (isNaN(newQuantity) || newQuantity < 0) {
+                alert('الرجاء إدخال رقم صالح للكمية');
+                quantityInput.value = 0;
+                return;
+            }
+            
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.quantity = newQuantity;
+                saveToLocalStorage();
+                showSaveMessage();
+                updateStats();
+            }
+        }
+        
+        // حذف المنتج
+        function deleteProduct(productId) {
+            if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                products = products.filter(p => p.id !== productId);
+                displayProducts();
+                showSaveMessage();
+            }
+        }
+        
+        // حفظ البيانات في localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem('inventoryProducts', JSON.stringify(products));
+        }
+        
+        // عرض رسالة الحفظ
+        function showSaveMessage() {
+            const saveMessage = document.getElementById('saveMessage');
+            saveMessage.classList.add('show');
+            
+            setTimeout(() => {
+                saveMessage.classList.remove('show');
+            }, 2000);
+        }
+        
+        // حفظ جميع التغييرات عند مغادرة الصفحة
+        window.addEventListener('beforeunload', function() {
+            // حفظ جميع المدخلات قبل المغادرة
+            products.forEach(product => {
+                const quantityInput = document.getElementById(`quantity-${product.id}`);
+                if (quantityInput) {
+                    const newQuantity = parseInt(quantityInput.value);
+                    if (!isNaN(newQuantity) && newQuantity >= 0) {
+                        product.quantity = newQuantity;
+                    }
+                }
+            });
+            saveToLocalStorage();
+        });
+        
+        // تحميل وعرض المنتجات عند فتح الصفحة
+        displayProducts();
+    </script>
+</body>
+</html>
